@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTheme } from "next-themes";
 import { Camera, Youtube, Twitter, CreditCard, Trash2 } from "lucide-react";
 import { userProfile } from "@/lib/mock-data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -22,7 +23,7 @@ export default function SettingsPage() {
   const [name, setName] = useState(userProfile.name);
   const [email, setEmail] = useState(userProfile.email);
   const [bio, setBio] = useState(userProfile.bio);
-  const [darkMode, setDarkMode] = useState(userProfile.darkMode);
+  const { theme, setTheme } = useTheme();
   const [language, setLanguage] = useState(userProfile.language);
   const [timezone, setTimezone] = useState(userProfile.timezone);
   const [emailNotifications, setEmailNotifications] = useState(userProfile.emailNotifications);
@@ -93,7 +94,7 @@ export default function SettingsPage() {
               <p className="text-sm font-medium">Dark Mode</p>
               <p className="text-xs text-muted-foreground">Toggle between dark and light theme</p>
             </div>
-            <Switch checked={darkMode} onCheckedChange={setDarkMode} />
+            <Switch checked={theme === "dark"} onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")} />
           </div>
 
           <Separator />

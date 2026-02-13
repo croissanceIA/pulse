@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarChart3, Bell, Settings, Zap } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -56,6 +57,7 @@ export function Sidebar() {
             <p className="text-sm font-medium truncate">Naier Saidane</p>
             <p className="text-xs text-muted-foreground truncate">Pro Plan</p>
           </div>
+          <ThemeToggle />
         </div>
       </div>
     </aside>
