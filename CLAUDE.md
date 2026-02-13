@@ -30,4 +30,4 @@ card, badge, table, tabs, avatar, button, input, textarea, select, switch, separ
 - Keep all new components in `components/` directory
 - Use shadcn components — do NOT create custom UI primitives
 - All pages must be responsive
-- Do NOT modify layout.tsx, sidebar.tsx, or globals.css
+- Do NOT modify layout.tsx, sidebar.tsx, or globals.css (exception: theme-related modifications are allowed)
