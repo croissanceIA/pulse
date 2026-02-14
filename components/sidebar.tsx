@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bell, Settings, Zap } from "lucide-react";
+import { BarChart3, Bell, Settings, Zap, TrendingUp, Users, DollarSign } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
+  { href: "/analytics", label: "Analytics", icon: TrendingUp },
+  { href: "/audience", label: "Audience", icon: Users },
+  { href: "/revenue", label: "Revenue", icon: DollarSign },
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
