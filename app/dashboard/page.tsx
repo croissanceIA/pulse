@@ -126,7 +126,7 @@ export default function DashboardPage() {
                       color: "hsl(var(--foreground))",
                     }}
                     labelStyle={{ color: "hsl(var(--muted-foreground))" }}
-                    formatter={(value: number | string) => [Number(value).toLocaleString(), "Vues"]}
+                    formatter={(value: number | string | undefined) => [Number(value ?? 0).toLocaleString(), "Vues"]}
                   />
                   <Line
                     type="monotone"
@@ -179,7 +179,7 @@ export default function DashboardPage() {
                       borderRadius: "8px",
                       color: "hsl(var(--foreground))",
                     }}
-                    formatter={(value: number | string) => [Number(value).toLocaleString(), "Vues"]}
+                    formatter={(value: number | string | undefined) => [Number(value ?? 0).toLocaleString(), "Vues"]}
                   />
                   <Bar dataKey="views" radius={[0, 4, 4, 0]} barSize={20}>
                     {topVideos.map((_, index) => (

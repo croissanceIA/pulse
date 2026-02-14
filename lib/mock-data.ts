@@ -74,6 +74,150 @@ export const notifications = [
   { id: 8, type: "alert", title: "Vidéo signalée", description: "Votre vidéo \"Setup Dev\" a reçu une réclamation de droits d'auteur.", time: "5 days ago", read: true },
 ];
 
+// ============================================
+// ANALYTICS PAGE DATA
+// ============================================
+
+// --- Views per day (detailed, 30 days) ---
+export const viewsPerDay = Array.from({ length: 30 }, (_, i) => {
+  const date = new Date(2026, 0, i + 1);
+  return {
+    date: date.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }),
+    vues: Math.floor(3000 + Math.random() * 4000 + Math.sin(i / 3) * 1500),
+    visiteurs: Math.floor(1800 + Math.random() * 2500 + Math.sin(i / 3) * 800),
+  };
+});
+
+// --- Traffic sources (pie chart) ---
+export const trafficSources = [
+  { name: "Recherche YouTube", value: 42, color: "#8B5CF6" },
+  { name: "Suggestions", value: 28, color: "#A78BFA" },
+  { name: "Externe", value: 15, color: "#C4B5FD" },
+  { name: "Direct", value: 10, color: "#DDD6FE" },
+  { name: "Playlists", value: 5, color: "#EDE9FE" },
+];
+
+// --- Top videos with detailed analytics ---
+export const topVideosAnalytics = [
+  { title: "Maîtriser Claude Code", vues: 42300, watchTime: 285, ctr: 8.2, avgDuration: "12:35" },
+  { title: "Next.js 15 Guide Complet", vues: 38100, watchTime: 248, ctr: 7.8, avgDuration: "15:20" },
+  { title: "Construire un SaaS en 24h", vues: 29800, watchTime: 195, ctr: 6.5, avgDuration: "22:10" },
+  { title: "Tailwind CSS Tips & Tricks", vues: 21500, watchTime: 142, ctr: 5.9, avgDuration: "8:45" },
+  { title: "React Server Components", vues: 18200, watchTime: 118, ctr: 5.4, avgDuration: "14:50" },
+];
+
+// ============================================
+// AUDIENCE PAGE DATA
+// ============================================
+
+// --- Age distribution ---
+export const ageDistribution = [
+  { range: "13-17", pourcentage: 5 },
+  { range: "18-24", pourcentage: 32 },
+  { range: "25-34", pourcentage: 38 },
+  { range: "35-44", pourcentage: 15 },
+  { range: "45-54", pourcentage: 7 },
+  { range: "55+", pourcentage: 3 },
+];
+
+// --- Gender distribution ---
+export const genderDistribution = [
+  { name: "Homme", value: 72, color: "#8B5CF6" },
+  { name: "Femme", value: 24, color: "#A78BFA" },
+  { name: "Autre", value: 4, color: "#C4B5FD" },
+];
+
+// --- Top countries ---
+export const topCountries = [
+  { country: "France", viewers: 18500, pourcentage: 41, flag: "🇫🇷" },
+  { country: "Canada", viewers: 5400, pourcentage: 12, flag: "🇨🇦" },
+  { country: "Belgique", viewers: 4050, pourcentage: 9, flag: "🇧🇪" },
+  { country: "Suisse", viewers: 3600, pourcentage: 8, flag: "🇨🇭" },
+  { country: "Maroc", viewers: 2700, pourcentage: 6, flag: "🇲🇦" },
+  { country: "États-Unis", viewers: 2250, pourcentage: 5, flag: "🇺🇸" },
+  { country: "Tunisie", viewers: 1800, pourcentage: 4, flag: "🇹🇳" },
+  { country: "Algérie", viewers: 1350, pourcentage: 3, flag: "🇩🇿" },
+];
+
+// --- Watch hours by day of week ---
+export const watchHoursByDay = [
+  { jour: "Lun", heures: 145 },
+  { jour: "Mar", heures: 162 },
+  { jour: "Mer", heures: 178 },
+  { jour: "Jeu", heures: 155 },
+  { jour: "Ven", heures: 189 },
+  { jour: "Sam", heures: 210 },
+  { jour: "Dim", heures: 198 },
+];
+
+// --- Watch hours by time of day ---
+export const watchHoursByTime = Array.from({ length: 24 }, (_, i) => ({
+  heure: `${i}h`,
+  viewers: Math.floor(
+    500 +
+      Math.sin((i - 6) / 3.8) * 400 +
+      (i >= 19 && i <= 23 ? 600 : 0) +
+      (i >= 12 && i <= 14 ? 300 : 0) +
+      Math.random() * 200
+  ),
+}));
+
+// ============================================
+// REVENUE PAGE DATA
+// ============================================
+
+// --- Monthly revenue (12 months) ---
+export const monthlyRevenue = [
+  { mois: "Fév 25", revenus: 1520, adsense: 1200, sponsoring: 320, affiliations: 0 },
+  { mois: "Mar 25", revenus: 1780, adsense: 1350, sponsoring: 280, affiliations: 150 },
+  { mois: "Avr 25", revenus: 1650, adsense: 1280, sponsoring: 0, affiliations: 370 },
+  { mois: "Mai 25", revenus: 2100, adsense: 1500, sponsoring: 400, affiliations: 200 },
+  { mois: "Jun 25", revenus: 1920, adsense: 1420, sponsoring: 300, affiliations: 200 },
+  { mois: "Jul 25", revenus: 2350, adsense: 1650, sponsoring: 500, affiliations: 200 },
+  { mois: "Aoû 25", revenus: 2180, adsense: 1580, sponsoring: 350, affiliations: 250 },
+  { mois: "Sep 25", revenus: 2540, adsense: 1720, sponsoring: 520, affiliations: 300 },
+  { mois: "Oct 25", revenus: 2380, adsense: 1680, sponsoring: 400, affiliations: 300 },
+  { mois: "Nov 25", revenus: 2720, adsense: 1850, sponsoring: 520, affiliations: 350 },
+  { mois: "Déc 25", revenus: 3100, adsense: 2100, sponsoring: 600, affiliations: 400 },
+  { mois: "Jan 26", revenus: 2847, adsense: 1920, sponsoring: 550, affiliations: 377 },
+];
+
+// --- RPM / CPM data ---
+export const rpmCpmData = [
+  { mois: "Fév 25", rpm: 3.20, cpm: 5.80 },
+  { mois: "Mar 25", rpm: 3.45, cpm: 6.10 },
+  { mois: "Avr 25", rpm: 3.30, cpm: 5.95 },
+  { mois: "Mai 25", rpm: 3.80, cpm: 6.50 },
+  { mois: "Jun 25", rpm: 3.60, cpm: 6.30 },
+  { mois: "Jul 25", rpm: 4.10, cpm: 7.00 },
+  { mois: "Aoû 25", rpm: 3.90, cpm: 6.80 },
+  { mois: "Sep 25", rpm: 4.30, cpm: 7.40 },
+  { mois: "Oct 25", rpm: 4.10, cpm: 7.20 },
+  { mois: "Nov 25", rpm: 4.50, cpm: 7.80 },
+  { mois: "Déc 25", rpm: 5.20, cpm: 8.50 },
+  { mois: "Jan 26", rpm: 4.80, cpm: 8.10 },
+];
+
+// --- Revenue per video ---
+export const revenuePerVideo = [
+  { title: "Maîtriser Claude Code", revenus: 845, vues: 42300, rpm: 4.98 },
+  { title: "Next.js 15 Guide Complet", revenus: 720, vues: 38100, rpm: 4.72 },
+  { title: "Construire un SaaS en 24h", revenus: 485, vues: 29800, rpm: 4.06 },
+  { title: "Tailwind CSS Tips & Tricks", revenus: 362, vues: 21500, rpm: 4.20 },
+  { title: "React Server Components", revenus: 245, vues: 18200, rpm: 3.36 },
+  { title: "Cursor vs Claude Code", revenus: 198, vues: 15600, rpm: 3.17 },
+  { title: "Déployer avec Vercel en 5 min", revenus: 142, vues: 12400, rpm: 2.86 },
+  { title: "Mon Setup Dev 2026", revenus: 108, vues: 9800, rpm: 2.76 },
+];
+
+// --- Revenue stats ---
+export const revenueStats = {
+  totalRevenu: "$27,090",
+  revenuMensuelMoyen: "$2,257",
+  meilleurMois: "$3,100",
+  rpmMoyen: "$4.02",
+};
+
 // --- User profile ---
 export const userProfile = {
   name: "Naier Saidane",
